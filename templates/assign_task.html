@@ -1,0 +1,50 @@
+{% extends 'layout.html' %}
+{% block content %}
+
+<div class="container mt-4">
+    <div class="card shadow">
+        <div class="card-header bg-dark text-white">
+            <h3>Assign Task</h3>
+        </div>
+
+        <div class="card-body">
+            <form method="POST">
+
+                <div class="mb-3">
+                    <label class="form-label">Student</label>
+                    <select name="student_id" class="form-control" required>
+                        <option value="">Select Student</option>
+                        {% for student in students %}
+                        <option value="{{ student.student_id }}">
+                            {{ student.first_name }} {{ student.last_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Task</label>
+                    <select name="task_id" class="form-control" required>
+                        <option value="">Select Task</option>
+                        {% for task in tasks %}
+                        <option value="{{ task.task_id }}">
+                            {{ task.task_name }}
+                        </option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <button type="submit" class="btn btn-primary">
+                    Assign Task
+                </button>
+
+                <a href="{{ url_for('home') }}" class="btn btn-secondary">
+                    Back
+                </a>
+
+            </form>
+        </div>
+    </div>
+</div>
+
+{% endblock %}
